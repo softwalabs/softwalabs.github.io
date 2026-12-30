@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de publicar una web: doce comprobaciones · SoftwaLabs</title>
+<meta name="description" content="Lista de doce comprobaciones para repasar una web antes de publicarla: que se vea, que se encuentre, que aguante y que avise. Se marca en pantalla y se imprime.">
+<meta name="theme-color" content="#e8f0ef">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Antes de publicar una web: doce comprobaciones">
+<meta property="og:description" content="Una lista corta para repasar una web el día antes de enseñarla. Se marca en pantalla y se imprime.">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f0ef; --bg-2:#f3f7f6; --card:#f7faf9;
+  --ink:#09343a; --ink-2:#3f6166; --ink-3:#6c878a;
+  --line:#b9cbc9; --line-2:#d3dfdd;
+  --teal:#0b7a78; --cian:#00d9d8;
+  --lila:#4a3fc4; --verde:#1c7a50; --malva:#7a3fc4; --ambar:#a8650a;
+  --disp:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --txt:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html[data-tono="oscuro"]{
+  --bg:#071f23; --bg-2:#0a282d; --card:#0c2d33;
+  --ink:#e4efee; --ink-2:#a9c2c1; --ink-3:#7c9a9b;
+  --line:#22474c; --line-2:#17383d;
+  --teal:#4fd6d2; --cian:#00f3f2;
+  --lila:#a59cff; --verde:#6fd3a2; --malva:#c79cff; --ambar:#f0b35c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--txt);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.ancho{max-width:1120px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* cabecera */
+.barra{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.barra .ancho{display:flex;align-items:center;justify-content:space-between;height:70px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 15px/1 var(--txt);letter-spacing:.34em;text-transform:uppercase}
+.marca img{width:34px;height:34px;display:block}
+.barra-der{display:flex;align-items:center;gap:14px}
+.tono{width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.tono i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);display:block}
+.boton{display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 17px/1.2 var(--txt);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.boton:hover{transform:translateY(-2px)}
+.boton.hueco{background:transparent;color:var(--ink)}
+.boton.hueco:hover{background:var(--ink);color:var(--bg)}
+.boton.chico{padding:10px 16px;font-size:15.5px}
+
+/* portada */
+.portada{padding:64px 0 0}
+.portada .rejilla{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px;align-items:center}
+h1{margin:0 0 18px;font:600 17px/1.3 var(--txt);color:var(--teal);letter-spacing:0}
+.titular{margin:0;font:600 clamp(52px,8.2vw,92px)/.9 var(--disp);letter-spacing:-.02em}
+.titular span{display:block;font-weight:300}
+.entrada{max-width:520px;margin:26px 0 30px;color:var(--ink-2);font-size:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.plano{width:100%;height:auto;display:block}
+.plano .t{stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.plano .f{stroke:var(--line);fill:none;stroke-width:1}
+.plano .p{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.plano text{font:600 13px var(--disp);fill:var(--ink);letter-spacing:.06em}
+.plano .ok{stroke-dasharray:40;stroke-dashoffset:40;animation:traza .5s ease-out forwards}
+.plano .ok.b{animation-delay:.5s}.plano .ok.c{animation-delay:1s}.plano .ok.d{animation-delay:1.5s}
+@keyframes traza{to{stroke-dashoffset:0}}
+.plano .haz{animation:barre 5s ease-in-out infinite alternate;transform-origin:372px 78px}
+@keyframes barre{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+
+.ficha{margin-top:56px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.ficha div{padding:16px 20px 18px;border-left:1px solid var(--line)}
+.ficha div:first-child{border-left:0;padding-left:0}
+.ficha small{display:block;color:var(--ink-3);font-size:14.5px}
+.ficha b{font:600 17px/1.3 var(--txt)}
+
+/* progreso */
+.progreso{position:sticky;top:70px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.progreso .ancho{display:flex;align-items:center;gap:18px;height:54px}
+.progreso .cuenta{font:600 22px/1 var(--disp);white-space:nowrap;min-width:92px}
+.progreso .cuenta em{font-style:normal;font-weight:300;color:var(--ink-3)}
+.via{flex:1;height:6px;background:var(--line-2);position:relative;overflow:hidden}
+.via i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.progreso button{border:0;background:none;color:var(--ink-2);font:500 15px var(--txt);cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.progreso button:hover{color:var(--ink)}
+
+/* bloques */
+.bloque{padding:76px 0 12px}
+.rotulo{display:flex;align-items:center;gap:14px;margin-bottom:14px;font:600 17px/1.2 var(--txt);color:var(--c)}
+.rotulo i{width:42px;height:42px;border:1.5px solid var(--c);border-radius:50%;display:grid;place-items:center;font:500 19px/1 var(--disp);font-style:normal}
+h2{margin:0 0 10px;font:600 clamp(38px,5.4vw,58px)/.94 var(--disp);letter-spacing:-.012em}
+h2 span{font-weight:300}
+.bloque>.ancho>p{max-width:600px;color:var(--ink-2);margin:0 0 34px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.paso{border-bottom:1px solid var(--line)}
+.paso label{display:grid;grid-template-columns:54px minmax(0,1fr) 30px;gap:18px;align-items:start;padding:24px 0;cursor:pointer}
+.paso input{position:absolute;opacity:0;pointer-events:none}
+.num{font:300 38px/1 var(--disp);color:var(--ink-3);transition:color .2s}
+.paso h3{margin:2px 0 6px;font:600 21px/1.25 var(--txt)}
+.paso p{margin:0;color:var(--ink-2);max-width:680px}
+.paso p b{color:var(--ink);font-weight:600}
+.caja{width:28px;height:28px;border:1.5px solid var(--ink);margin-top:3px;display:grid;place-items:center;transition:background .2s}
+.caja svg{width:16px;height:16px;stroke:var(--bg);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s .05s}
+.paso input:checked~.caja{background:var(--ink)}
+.paso input:checked~.caja svg{stroke-dashoffset:0}
+.paso input:checked~.num{color:var(--c)}
+.paso input:checked~div h3{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--ink-3)}
+.paso input:focus-visible~.caja{outline:2px solid var(--teal);outline-offset:3px}
+.paso label:hover .caja{background:var(--line-2)}
+.paso input:checked~.caja,.paso label:hover input:checked~.caja{background:var(--ink)}
+
+/* nota */
+.nota{margin:72px 0 0;border:1.5px solid var(--ink);background:var(--card);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.nota>div{padding:38px 40px}
+.nota>div+div{border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.nota h2{font-size:clamp(32px,4.2vw,44px);margin-bottom:14px}
+.nota p{margin:0 0 12px;color:var(--ink-2)}
+.nota p a,.pie a,.resp a,.paso p a{color:var(--ink);font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+.familia{padding-bottom:0}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:var(--card)}
+.tarjeta{display:flex;flex-direction:column;gap:10px;padding:26px 22px 22px;text-decoration:none;border-left:1px solid var(--line);position:relative;transition:background .2s}
+.tarjeta:first-child{border-left:0}
+.tarjeta::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.tarjeta:hover{background:var(--bg-2)}.tarjeta:hover::before{transform:scaleX(1)}
+.tarjeta small{color:var(--c);font:600 14.5px/1.3 var(--txt)}
+.tarjeta strong{font:600 34px/1 var(--disp);letter-spacing:-.01em}
+.tarjeta span{color:var(--ink-2);font-size:16px;line-height:1.45;flex:1}
+.tarjeta em{font:600 15px/1 var(--txt);font-style:normal;margin-top:6px}
+.tarjeta em b{display:inline-block;transition:transform .2s}.tarjeta:hover em b{transform:translateX(4px)}
+@media (max-width:760px){.tarjetas{grid-template-columns:1fr}.tarjeta{border-left:0}.tarjeta+.tarjeta{border-top:1px solid var(--line)}}
+@media (max-width:560px){.tarjetas{grid-template-columns:1fr}.tarjeta{border-left:0}.tarjeta+.tarjeta{border-top:1px solid var(--line)}}
+/* preguntas */
+.preguntas{padding:84px 0 20px}
+.preguntas details{border-bottom:1px solid var(--line)}
+.preguntas details:first-of-type{border-top:1px solid var(--ink)}
+.preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 20px/1.3 var(--txt)}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"";flex:none;width:14px;height:14px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.preguntas details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.resp{padding:0 0 24px;max-width:720px;color:var(--ink-2)}
+.resp p{margin:0 0 10px}
+
+.pie{margin-top:70px;border-top:1px solid var(--ink);padding:30px 0 46px;color:var(--ink-2);font-size:15.5px}
+.pie .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px}
+
+.aparece{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.aparece.ya{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .portada{padding-top:40px}
+  .portada .rejilla{grid-template-columns:1fr;gap:30px}
+  .ficha{grid-template-columns:1fr 1fr}
+  .ficha div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .ficha div:nth-child(-n+2){border-top:0}
+  .ficha div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+  .nota{grid-template-columns:1fr}
+  .nota>div{padding:28px 24px}
+  .nota>div+div{border-left:0;border-top:1px solid var(--line)}
+  .bloque{padding-top:58px}
+}
+@media (max-width:560px){
+  .ancho{padding:0 20px}
+  .marca span{display:none}
+  .paso label{grid-template-columns:38px minmax(0,1fr) 28px;gap:12px;padding:20px 0}
+  .num{font-size:30px}
+  .paso h3{font-size:19px}
+  .progreso .solo-ancho{display:none}
+  .acciones .boton{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .plano .ok{stroke-dashoffset:0}
+  .aparece{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  .barra,.progreso,.acciones,.plano,.nota>div+div,.preguntas,.familia,.tono{display:none!important}
+  body{background:#fff;color:#000;font-size:12.5px}
+  .portada{padding-top:0}.portada .rejilla{display:block}
+  .titular{font-size:40px}.entrada{margin:8px 0 0;font-size:13px}
+  .ficha{margin-top:14px}.bloque{padding:20px 0 0;break-inside:avoid}
+  h2{font-size:24px}.bloque>.ancho>p{margin-bottom:8px}
+  .paso label{padding:8px 0;grid-template-columns:30px 1fr 20px}
+  .num{font-size:20px}.paso h3{font-size:13.5px;margin:0}
+  .caja{width:16px;height:16px;border-color:#000}
+  .nota{margin-top:20px;border-width:1px}.nota>div{padding:12px 14px}
+  .aparece{opacity:1;transform:none}
+  .pie{margin-top:16px;padding:10px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="https://softwalabs.com/" aria-label="SoftwaLabs, ir a la web">
+      <img src="icono.png" alt="" width="34" height="34"><span>SoftwaLabs</span>
+    </a>
+    <div class="barra-der">
+      <button class="tono" id="tono" type="button" aria-label="Cambiar entre tono claro y oscuro"><i></i></button>
+      <a class="boton hueco chico" href="#lista">Ir a la lista</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="ancho">
+    <div class="rejilla">
+      <div>
+        <h1>Lista de comprobación antes de publicar una web</h1>
+        <p class="titular">Que no te lo<br>diga un cliente.<span>Míralo tú antes.</span></p>
+        <p class="entrada">Doce comprobaciones cortas para el día antes de enseñar una web. Ninguna pide saber programar: se hacen con el navegador, un móvil y diez minutos de calma.</p>
+        <div class="acciones">
+          <a class="boton" href="#lista">Empezar el repaso <span aria-hidden="true">→</span></a>
+          <button class="boton hueco" type="button" id="imprimir">Imprimirla en una hoja</button>
+        </div>
+      </div>
+
+      <svg class="plano" viewBox="0 0 520 400" role="img" aria-label="Dibujo de una ventana de navegador con cuatro comprobaciones marcadas y un faro que la vigila">
+        <g class="f">
+          <path d="M20 360H500M20 320H500M20 280H500M20 240H500M20 200H500M20 160H500M20 120H500M20 80H500M20 40H500"/>
+          <path d="M60 20V380M100 20V380M140 20V380M180 20V380M220 20V380M260 20V380M300 20V380M340 20V380M380 20V380M420 20V380M460 20V380"/>
+        </g>
+        <path class="haz" d="M372 78 L60 150 L60 250 Z" fill="var(--cian)" opacity=".16"/>
+        <rect class="p" x="60" y="110" width="270" height="230"/>
+        <path class="t" d="M60 142H330"/>
+        <circle class="t" cx="78" cy="126" r="4"/><circle class="t" cx="94" cy="126" r="4"/><circle class="t" cx="110" cy="126" r="4"/>
+        <path class="t" d="M134 126H306"/>
+        <g class="t">
+          <rect x="82" y="164" width="20" height="20"/><path d="M118 170H250M118 180H206"/>
+          <rect x="82" y="206" width="20" height="20"/><path d="M118 212H270M118 222H186"/>
+          <rect x="82" y="248" width="20" height="20"/><path d="M118 254H232M118 264H214"/>
+          <rect x="82" y="290" width="20" height="20"/><path d="M118 296H260M118 306H176"/>
+        </g>
+        <g class="t" stroke-width="2.4" style="stroke:var(--teal);stroke-width:2.4">
+          <path class="ok a" d="M86 174l5 5 8-10"/><path class="ok b" d="M86 216l5 5 8-10"/>
+          <path class="ok c" d="M86 258l5 5 8-10"/><path class="ok d" d="M86 300l5 5 8-10"/>
+        </g>
+        <g class="t">
+          <path d="M352 340V130h40v210M346 340h52M352 130l-8-12h56l-8 12"/>
+          <path d="M352 96h40v22h-40zM346 96h52M358 96l14-22 14 22M372 74V58"/>
+          <path d="M352 176h40M352 232h40M352 288h40M366 340v-26h12v26"/>
+          <path d="M408 340h72M420 340v-64h48v64M420 276l24-22 24 22M436 340v-30h16v30"/>
+        </g>
+        <rect class="p" x="396" y="170" width="92" height="56"/>
+        <text x="410" y="194">EN LÍNEA</text>
+        <path class="t" d="M410 208h18l6-8 8 14 6-6h28" style="stroke:var(--teal)"/>
+        <path class="t" d="M20 340H500" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="ficha">
+      <div><small>Qué es</small><b>Una lista para marcar</b></div>
+      <div><small>Para quién</small><b>Quien encarga o hace webs</b></div>
+      <div><small>Hace falta</small><b>Navegador y un móvil</b></div>
+      <div><small>Idioma</small><b>Español</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="progreso" id="lista">
+  <div class="ancho">
+    <span class="cuenta" aria-live="polite"><span id="hechas">0</span> <em>de 12</em></span>
+    <span class="via" aria-hidden="true"><i id="via"></i></span>
+    <button type="button" id="borrar"><span class="solo-ancho">Empezar </span>de cero</button>
+  </div>
+</div>
+
+<section class="bloque" style="--c:var(--lila)">
+  <div class="ancho aparece">
+    <div class="rotulo"><i>01</i>Lo primero que ve la gente</div>
+    <h2>Que se vea <span>bien.</span></h2>
+    <p>Lo que alguien encuentra en los cinco primeros segundos, venga del buscador, de un mensaje o del móvil.</p>
+    <ul class="lista">
+      <li class="paso"><label><input type="checkbox" data-n="1"><span class="num">01</span><div>
+        <h3>Cada página tiene su título y su descripción</h3>
+        <p>Abre tres páginas distintas y mira la pestaña del navegador. <b>Si las tres dicen lo mismo</b>, el buscador tampoco sabrá distinguirlas.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="2"><span class="num">02</span><div>
+        <h3>En el móvil se lee sin ampliar con los dedos</h3>
+        <p>Míralo en un teléfono de verdad, no solo encogiendo la ventana. <b>Botones que se pisan y texto diminuto</b> solo aparecen ahí.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="3"><span class="num">03</span><div>
+        <h3>Las fotos pesan poco y dicen qué son</h3>
+        <p>Una foto recién salida de la cámara frena toda la página. Redúcela al tamaño en que se ve y <b>escríbele su texto alternativo</b>: lo leen los lectores de pantalla y los buscadores.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque" style="--c:var(--verde)">
+  <div class="ancho aparece">
+    <div class="rotulo"><i>02</i>El camino hasta la web</div>
+    <h2>Que se <span>encuentre.</span></h2>
+    <p>Los fallos de este grupo no se ven al mirar la web. Se notan semanas después, cuando no llega nadie.</p>
+    <ul class="lista">
+      <li class="paso"><label><input type="checkbox" data-n="4"><span class="num">04</span><div>
+        <h3>Nadie ha dejado puesto el «no indexar»</h3>
+        <p>Mientras se construye una web es normal pedir a los buscadores que no la miren. <b>El olvido más caro</b> es publicarla con ese aviso todavía dentro.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="5"><span class="num">05</span><div>
+        <h3>Solo hay una dirección buena</h3>
+        <p>Escribe el dominio con «www» y sin ella, con «http» y con «https». <b>Las cuatro formas deben acabar en la misma</b>, sin dar vueltas.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="6"><span class="num">06</span><div>
+        <h3>El mapa del sitio existe y está al día</h3>
+        <p>Abre «tudominio/sitemap.xml». Tienen que salir las páginas de ahora, <b>no las de la maqueta ni las de prueba</b>.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="7"><span class="num">07</span><div>
+        <h3>Una dirección que no existe lo dice con claridad</h3>
+        <p>Inventa una dirección cualquiera dentro de la web. Debe salir <b>una página de «no encontrado» con un camino de vuelta</b>, no la portada ni una pantalla en blanco.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque" style="--c:var(--malva)">
+  <div class="ancho aparece">
+    <div class="rotulo"><i>03</i>Lo que la mantiene en pie</div>
+    <h2>Que <span>aguante.</span></h2>
+    <p>Cosas que funcionan el día del estreno y dejan de hacerlo sin avisar, casi siempre en fin de semana.</p>
+    <ul class="lista">
+      <li class="paso"><label><input type="checkbox" data-n="8"><span class="num">08</span><div>
+        <h3>El candado está puesto y se renueva solo</h3>
+        <p>Pulsa el candado junto a la dirección y mira hasta cuándo vale el certificado. <b>Si se renueva a mano, apunta la fecha</b> en un sitio donde la vayas a ver.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="9"><span class="num">09</span><div>
+        <h3>Sabes cuándo caduca el dominio y quién lo paga</h3>
+        <p>Un dominio caducado se lleva la web y el correo a la vez. <b>Renovación automática y una tarjeta que no vaya a caducar antes</b>.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="10"><span class="num">10</span><div>
+        <h3>El formulario llega a un buzón que alguien abre</h3>
+        <p>Envíate un mensaje de prueba desde la propia web y búscalo también en la carpeta de correo no deseado. <b>Un formulario que no llega es peor que no tenerlo</b>.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+      <li class="paso"><label><input type="checkbox" data-n="11"><span class="num">11</span><div>
+        <h3>Hay una copia fuera del servidor</h3>
+        <p>De los archivos y de la base de datos, guardada en otro sitio. <b>Y probada una vez</b>: una copia que nunca se ha restaurado es solo una esperanza.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque" style="--c:var(--ambar)">
+  <div class="ancho aparece">
+    <div class="rotulo"><i>04</i>Para dormir tranquilo</div>
+    <h2>Que <span>avise.</span></h2>
+    <p>La última es la que convierte las once anteriores en algo que dura.</p>
+    <ul class="lista">
+      <li class="paso"><label><input type="checkbox" data-n="12"><span class="num">12</span><div>
+        <h3>Si se cae, te enteras tú primero</h3>
+        <p>Una web no avisa cuando deja de funcionar. Pon algo que la mire cada pocos minutos y te escriba. Nosotros usamos <b>WatcherWolf</b>, que es nuestro: hace <a href="https://watcherwolf.com/monitor-uptime">uptime monitoring</a> de la web y, si tu negocio depende de servicios conectados, también <a href="https://watcherwolf.com/blog/monitoreo-api-endpoints">monitorización de APIs</a>. Sirve cualquier vigilante que compruebe la web, el certificado y el dominio.</p>
+      </div><span class="caja"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.3L13 4.5"/></svg></span></label></li>
+    </ul>
+
+    <div class="nota">
+      <div>
+        <h2>De dónde sale <span>esta lista.</span></h2>
+        <p>La escribimos en <a href="https://softwalabs.com/">SoftwaLabs</a>, un laboratorio de software e IA para negocios. Es la que repasamos con nuestras propias webs antes de enseñarlas, pasada a limpio.</p>
+        <p>Si lo que te hace falta es criterio antes de decidir, trabajamos también como <a href="https://softwalabs.com/consultor-tecnologico">consultor tecnológico para empresas</a>.</p>
+        <p>La última comprobación la hacemos con <a href="https://watcherwolf.com/">WatcherWolf</a>, la herramienta de vigilancia de webs que salió del mismo laboratorio.</p>
+      </div>
+      <div>
+        <a class="boton" href="https://softwalabs.com/">SoftwaLabs <span aria-hidden="true">→</span></a>
+        <a class="boton hueco" href="#familia">Más herramientas <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque familia" id="familia" style="--c:var(--teal)">
+  <div class="ancho aparece">
+    <div class="rotulo"><i>05</i>Del mismo laboratorio</div>
+    <h2>Con qué lo <span>comprobamos.</span></h2>
+    <p>Tres herramientas nuestras que hacen solas parte de esta lista. Cada una dice qué comprobaciones cubre.</p>
+    <div class="tarjetas">
+      <a class="tarjeta" href="https://arqseo.com/" style="--c:var(--lila)">
+        <small>Comprobaciones 01, 04, 06 y 07</small>
+        <strong>ARQSEO</strong>
+        <span>Auditoría SEO online: recorre la web página a página y dice qué arreglar primero.</span>
+        <em>arqseo.com <b aria-hidden="true">→</b></em>
+      </a>
+      <a class="tarjeta" href="https://watcherwolf.com/" style="--c:var(--malva)">
+        <small>Comprobaciones 08, 09 y 12</small>
+        <strong>WatcherWolf</strong>
+        <span>Vigila la web, el certificado y el dominio, y avisa cuando algo falla.</span>
+        <em>watcherwolf.com <b aria-hidden="true">→</b></em>
+      </a>
+      <a class="tarjeta" href="https://preheatmail.com/" style="--c:var(--verde)">
+        <small>Comprobación 10</small>
+        <strong>PreheatMail</strong>
+        <span>Email warmup y entregabilidad: que los correos de tu dominio lleguen a la bandeja de entrada.</span>
+        <em>preheatmail.com <b aria-hidden="true">→</b></em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="preguntas">
+  <div class="ancho aparece">
+    <div class="rotulo" style="--c:var(--teal)"><i>?</i>Dudas habituales</div>
+    <h2>Antes de <span>empezar.</span></h2>
+    <p style="max-width:600px;color:var(--ink-2);margin:0 0 30px">Lo que suele preguntar quien la usa por primera vez.</p>
+    <details>
+      <summary>¿Se guarda lo que voy marcando?</summary>
+      <div class="resp"><p>Sí, en tu propio navegador. Si cierras la página y vuelves con el mismo aparato, las marcas siguen ahí. No se envía nada a ningún sitio.</p></div>
+    </details>
+    <details>
+      <summary>¿Sirve para una tienda en línea?</summary>
+      <div class="resp"><p>Sirve como base. A una tienda hay que sumarle una compra de prueba de principio a fin, con el pago y el correo de confirmación.</p></div>
+    </details>
+    <details>
+      <summary>¿Cada cuánto conviene repetirla?</summary>
+      <div class="resp"><p>Entera, antes de publicar y después de cada cambio grande. Los grupos tercero y cuarto, un par de veces al año aunque no se haya tocado nada.</p></div>
+    </details>
+    <details>
+      <summary>¿Puedo imprimirla o pasársela a un cliente?</summary>
+      <div class="resp"><p>Sí. El botón de imprimir la deja en una hoja, sin dibujos ni menús, con las casillas vacías para marcar a mano.</p></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <span>Hecha por <a href="https://softwalabs.com/">SoftwaLabs</a>, laboratorio de software e IA.</span>
+    <span>Se puede copiar y compartir citando de dónde viene.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var raiz=document.documentElement, LL='swl-lista-publicar', LT='swl-tono';
+  function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function pon(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var t=lee(LT)||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro');
+  raiz.setAttribute('data-tono',t);
+  document.getElementById('tono').addEventListener('click',function(){
+    t=t==='oscuro'?'claro':'oscuro';raiz.setAttribute('data-tono',t);pon(LT,t);
+  });
+  var cajas=[].slice.call(document.querySelectorAll('.paso input')), hechas=document.getElementById('hechas'), via=document.getElementById('via');
+  var guardado=(lee(LL)||'').split(',');
+  function pinta(){
+    var n=cajas.filter(function(c){return c.checked}).length;
+    hechas.textContent=n; via.style.width=(n/cajas.length*100)+'%';
+  }
+  cajas.forEach(function(c){
+    c.checked=guardado.indexOf(c.dataset.n)>-1;
+    c.addEventListener('change',function(){
+      pon(LL,cajas.filter(function(x){return x.checked}).map(function(x){return x.dataset.n}).join(','));pinta();
+    });
+  });
+  pinta();
+  document.getElementById('borrar').addEventListener('click',function(){
+    cajas.forEach(function(c){c.checked=false});pon(LL,'');pinta();
+  });
+  document.getElementById('imprimir').addEventListener('click',function(){window.print()});
+  var ap=[].slice.call(document.querySelectorAll('.aparece'));
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ya');o.unobserve(e.target)}})},{threshold:.06});
+    ap.forEach(function(a){o.observe(a)});
+  }else ap.forEach(function(a){a.classList.add('ya')});
+})();
+</script>
+</body>
+</html>
